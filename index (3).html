@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange Dynasty Score Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator-container">
+        <h1>🍊 Engagement Score Calculator</h1>
+
+        <div class="input-group">
+            <label for="posts">Posts Created (0-100): <span id="posts-value" class="slider-value">50</span></label>
+            <input type="range" id="posts" min="0" max="100" value="50">
+        </div>
+
+        <div class="input-group">
+            <label for="oranges">Oranges Earned (0-500): <span id="oranges-value" class="slider-value">250</span></label>
+            <input type="range" id="oranges" min="0" max="500" value="250">
+        </div>
+
+        <div class="input-group">
+            <label for="vouches">Vouches Received (0-50): <span id="vouches-value" class="slider-value">25</span></label>
+            <input type="range" id="vouches" min="0" max="50" value="25">
+        </div>
+        
+        <div id="score-display">
+            <span id="score-title">Your Current Engagement Score</span>
+            <span id="score-value">0</span>
+        </div>
+
+    </div>
+    
+    
+        <script>
+        
+        const postsSlider = document.getElementById('posts');
+        const orangesSlider = document.getElementById('oranges');
+        const vouchesSlider = document.getElementById('vouches');
+
+        const postsValueSpan = document.getElementById('posts-value');
+        const orangesValueSpan = document.getElementById('oranges-value');
+        const vouchesValueSpan = document.getElementById('vouches-value');
+
+        const scoreValueSpan = document.getElementById('score-value');
+        
+        const MAX_SCORE = 100;
+
+        function calculateScore() {
+            const posts = parseInt(postsSlider.value);
+            const oranges = parseInt(orangesSlider.value);
+            const vouches = parseInt(vouchesSlider.value);
+
+    
+            const postsScore = (posts / 100) * 20;
+            
+           const orangesScore = (oranges / 500) * 50; 
+           
+            const vouchesScore = (vouches / 50) * 30;
+
+            let totalScore = postsScore + orangesScore + vouchesScore;
+           
+            totalScore = Math.round(totalScore);
+
+            if (totalScore > MAX_SCORE) {
+                totalScore = MAX_SCORE;
+            }
+            scoreValueSpan.textContent = totalScore;
+            
+            updateScoreTier(totalScore);
+        }
+
+        function updateScoreTier(score) {
+            let titleElement = document.getElementById('score-title');
+            
+            if (score > 85) {
+                titleElement.textContent = "🧡 Orange Royalty: Elite Contributor!";
+            } else if (score > 60) {
+                titleElement.textContent = "🍊 Trusted Builder: High Engagement!";
+            } else if (score > 30) {
+                titleElement.textContent = "🟡 Active Member: Good Start!";
+            } else {
+                titleElement.textContent = "Newcomer: Start Stacking Oranges!";
+            }
+        }
+
+        function updateSliderAndScore(slider, valueSpan) {
+            // Update the number next to the slider
+            valueSpan.textContent = slider.value;
+            // Recalculate the total score
+            calculateScore();
+        }
+
+        // Add event listeners for all three sliders
+        postsSlider.addEventListener('input', () => updateSliderAndScore(postsSlider, postsValueSpan));
+        orangesSlider.addEventListener('input', () => updateSliderAndScore(orangesSlider, orangesValueSpan));
+        vouchesSlider.addEventListener('input', () => updateSliderAndScore(vouchesSlider, vouchesValueSpan));
+
+        // Initial calculation when the page loads
+        calculateScore();
+
+    </script>
+    
+</body>
+</html>
+
+    </body>
+</html>
